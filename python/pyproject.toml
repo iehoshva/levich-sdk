@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "levich-sdk"
+version = "1.0.0"
+description = "Thin Apache-2.0 Python orchestration SDK for LEVICH (.lev builder, CLI/Slurm runner, and .levsig provenance verifier — zero solver physics)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Coffenova Research Group", email = "licensing@coffenova.com" }
+]
+keywords = ["electrochemistry", "pcet", "grand-canonical", "levich", "hpc", "slurm"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://coffenova.com"
+Portal = "https://levich.coffenova.com"
+Repository = "https://github.com/iehoshva/levich-sdk"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["levich_sdk*"]

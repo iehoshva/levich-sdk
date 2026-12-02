@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coffenova.com/schemas/levich-enclave-job-v1.json",
+  "title": "LevichEnclaveJobRequestV1",
+  "description": "Versioned JSON RPC envelope for submitting .lev workloads to LEVICH Enclave (AMD SEV-SNP / NVIDIA H100-CC).",
+  "type": "object",
+  "required": ["schema_version", "org_id", "cluster_profile", "lev_source"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "org_id": { "type": "string", "minLength": 1 },
+    "engine_version": { "type": "string", "default": "1.0.0" },
+    "param_pack": { "type": "string", "default": "levich-metal-aq-2026.1.levparam" },
+    "cluster_profile": {
+      "type": "string",
+      "enum": ["cpu-lite-8t", "l40s-1gpu", "h100-cc-4gpu", "mi300x-4gpu"]
+    },
+    "lev_source": { "type": "string" },
+    "xyz_source": { "type": "string" },
+    "require_attestation": { "type": "boolean", "default": true }
+  },
+  "additionalProperties": false
+}
